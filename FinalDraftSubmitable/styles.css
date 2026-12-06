@@ -1,0 +1,319 @@
+/* Joseph Beckwith */
+/* CIS 135*/
+/* Final Draft*/
+
+/* Colors */
+/* Black/dark grey 272727 rgb(39, 39, 39)*/
+/* Orokin Gold FFCC33 * EEBB22 */
+/* Muted Purple #4000AA */
+/* Blood Red 850000 rgb(160, 0, 0)*/
+/* Muted Grineer Green 105010*/
+
+
+
+/* google fonts , must be provided before removing browswer defaults*/
+
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&family=Italianno&display=swap');
+
+
+/* removing browser defaults to fix issue with nav menu*/
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: 0;
+}
+
+
+/* text manipulation */
+
+h1 {
+    font-size: 5em;
+    margin: 50px 0px 50px 50px; /* top right bottom left*/
+    font-family: "Italianno", cursive;
+    color: #FFCC33;
+}
+
+h2 {
+    font-size: 3em;
+    margin: 50px 0px 50px 10px;
+    font-family: "Italianno", cursive;
+    color: #FFCC33
+}
+
+
+p, th{
+    font-family: "Audiowide", sans-serif;
+    color: #EEBB22;
+}
+
+
+/*Header manipulation*/
+
+header {
+    height: 150px;
+    background-color: #4000AA;
+    display: flex;
+    align-items: center; /* lines the header text up better */
+}
+
+header a{
+    margin-left: auto; /* moves warframe image to the far right */
+}
+
+
+/* CSS Grid for Body */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #850000;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 100px 1fr 100px;
+    grid-template-rows: 1fr;
+}
+
+nav {
+    grid-row-start: 1 ; /* starts the column at the top*/
+    grid-row-end: -1 ; /* -1 makes navigation take the whole column */
+    display: flex;
+    flex-direction: column;
+    border: 0px;
+
+}
+
+ul {
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    list-style-type: none;
+
+}
+
+li {
+    margin: 5px;
+    padding: 5px;
+    align-self: center;
+}
+
+
+/* CSS flexbox for contents of "article" */
+
+.primary {
+    display: flex;
+    justify-content: center; /* gives horizontal alignment */ 
+    align-items: center; /* gives vertical alignment so the images/text are in the middle of eachother */
+    padding: 20px;
+}
+
+
+/* sub/second-class modification */
+
+.odd {
+    background-color: #105010;
+    margin: 5px;
+    border-radius: 15px;
+}
+
+.even {
+    background-color: #4000AA;
+    margin: 5px;
+    border-radius: 15px;
+    flex-direction: row-reverse; /* makes every other section change directions */
+}
+
+.left {
+    margin: 10px 10px 10px 10px;
+
+    display: flex; /* centers images inside subsections */
+    justify-content: center;
+    flex-direction: column;
+}    
+
+.right {
+        margin: 10px 10px 10px 10px;
+        border-radius: 10px;
+}
+
+/* Navigation flexbox */
+
+nav {
+    display: block;
+}
+
+
+
+/* table modification */
+
+
+
+th, td {
+    border: 1px solid black;
+    border-radius: 5px;
+    padding: 0.5rem;
+    font-size: 0.95em;
+    background-color: #8000CC;
+    min-width: 200px; /* without this the table crumples up and makes the section very large vertically in desktop view */
+}
+
+#table_buttons {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+
+/* form / fieldset modifications */
+fieldset{
+    border-radius: 15px;
+    background-color: #8000CC;
+}
+
+fieldset ul li{
+    background-color: #8000CC;
+}
+
+/* iframe / youtube modification */
+iframe{
+    border-radius: 15px;
+}
+
+
+/* Footer Flexbox */
+footer {
+    bottom: 0;
+    height: 50px; /* this helps for when the screen size gets smaller */
+    background-color: #4000AA;
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* used to vertical center text */
+}
+
+
+
+/* footer buttons */
+
+footer button{
+    flex-wrap: nowrap;
+    display: block;
+    width: 50px;
+    height: 50px;
+}
+
+#button_left{
+    background-image: url("images/Left.jpg");
+    background-repeat: no-repeat;
+ /* not sure if I'll need this or not */
+}
+
+
+#button_right{
+    background-image: url("images/Right.jpg");
+    background-repeat: no-repeat;
+ /* not sure if I"ll need this or not */
+} 
+
+/* fake button space to keep footer text in place*/
+footer div{
+    width: 50px;
+    height: 50px;
+}
+
+/* link manipulation */
+
+a {
+    color: #EEBB22;
+    font-weight: bold;
+}
+
+li{
+    background-color: #4000AA;
+    border-radius: 5px;
+}
+
+li a {
+    color:#FFCC33;
+}
+
+a :hover {
+    color:#FFCC33
+}
+
+a :visited {
+    color:#FFCC33
+}
+
+
+
+/* Breakpoint media query */
+/* last width below 300px released 2011 and shall be ignored */
+
+
+@media (max-width: 925px){ /* page starts to break down at this stage and needs room */
+    main{
+        grid-template-columns: 90%; /* moves navigation to the top */
+        justify-content: space-evenly;
+    }
+
+    /* this section moved the "left" subsection above the "right" subsection */
+    .primary{
+        flex-direction: column;
+    }
+
+    /* turns the header image into a flexable image */
+    header img{
+        max-width: 25vw;
+    }
+
+    section img{
+        max-width: 50vw;
+    }
+
+}
+
+
+@media (max-width: 768px){
+
+
+    /* removing bottom buttons from small screen width */
+    div {
+        display: none;
+    }
+
+    footer button{
+        display: none;
+    }
+
+    /* make the heading text smaller to fit better */
+
+    h1{
+        font-size: 2.5em;
+    }
+
+    h2{
+        font-size: 2em;
+    }
+
+}
+
+
+
+@media (max-width: 625px) { /* at this width the tables and youtube windows need to change size */
+    .left{
+        max-width: 300px; /* without this line the video players move off screen to the left */
+    }
+
+    iframe{
+        width: 300px; /* these are to make the video window smaller */
+        height: 169px;
+        margin: 5px;
+    }
+
+}
+
+@media (max-width: 385px) { /* at this point the footer needs more background room */
+    footer{
+        height: 75px;
+    }
+}
